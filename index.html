@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Islam Omrani, vibe coder</title>
+<meta name="description" content="Islam Omrani is a vibe coder who turns ideas into working web apps, shops, desktop apps and bots by directing AI agents.">
+<meta property="og:title" content="Islam Omrani, vibe coder">
+<meta property="og:description" content="Ideas in, working apps out. Shops, web apps, desktop apps, bots and 3D.">
+<meta property="og:type" content="website">
+<meta name="theme-color" content="#0b080a">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='6' fill='%230b080a'/><circle cx='16' cy='16' r='10' fill='%23e0142c'/></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@700;800&family=Barlow:wght@400;500;600&display=swap">
+<style>
+:root{color-scheme:dark;--bg:#0b080a;--ink:#f3f0f1;--soft:#b9b1b5;--red:#e0142c;--hot:#ff5a48;--side:max(5vw,20px,(100vw - 1280px)/2)}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 18px/1.55 Barlow,"Segoe UI",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,p,ul,ol{margin:0;padding:0}
+h1,h2,h3{font-family:"Barlow Condensed",Impact,"Arial Narrow",sans-serif;font-weight:800;text-transform:uppercase;line-height:.88;letter-spacing:-.005em}
+img{display:block;max-width:100%;height:auto}
+a{color:inherit}
+a:focus-visible{outline:3px solid #fff;outline-offset:3px}
+
+.hero{position:relative;min-height:min(100svh,860px);display:flex;flex-direction:column;overflow:hidden;background:#12060a}
+.hero>svg{position:absolute;inset:0;width:100%;height:100%}
+.hero>*:not(svg){position:relative}
+nav{display:flex;flex-wrap:wrap;gap:0 28px;padding:16px var(--side)}
+nav a{display:inline-flex;align-items:center;min-height:44px;font-weight:600;text-decoration:none}
+nav a:hover{text-decoration:underline;text-underline-offset:.3em}
+.say{margin-block:auto;padding:24px var(--side) 64px}
+h1{font-size:clamp(92px,14.5vw,216px);line-height:.82}
+h1 span{display:block}
+.tag{display:inline-block;margin-top:26px;padding:8px 18px 10px;background:var(--red);color:#fff;border-radius:6px;font:800 clamp(34px,4vw,54px)/1 "Barlow Condensed",Impact,sans-serif;text-transform:uppercase}
+.say p{max-width:29em;margin-top:22px;font-size:clamp(18px,1.6vw,21px)}
+.acts{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}
+.btn{display:inline-flex;align-items:center;min-height:52px;padding:0 24px;border-radius:6px;font-weight:600;text-decoration:none;background:#fff;color:#12060a}
+.btn.alt{background:#0b080a;color:#fff;box-shadow:inset 0 0 0 1px #7b3a44}
+.btn:hover{background:var(--hot);color:#12060a}
+
+section,footer{padding:clamp(64px,8vw,120px) var(--side)}
+h2{font-size:clamp(54px,7.6vw,112px);margin-bottom:clamp(32px,4vw,60px)}
+.work{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(48px,6vw,84px) clamp(20px,3vw,44px)}
+.art{position:relative;border-radius:14px;overflow:hidden}
+.art img{width:100%;transition:transform .5s ease}
+article:hover .art img{transform:scale(1.03)}
+.art h3{position:absolute;left:4.4%;bottom:5%;font-size:clamp(38px,5vw,66px)}
+.idea{margin-top:20px;font-size:clamp(21px,1.9vw,25px);line-height:1.25;font-weight:600}
+article>p:not(.idea){margin-top:10px;color:var(--soft);max-width:36em}
+article>.st{font-size:16px;font-weight:500;color:var(--ink)!important}
+.ln{display:flex;flex-wrap:wrap;gap:0 24px}
+.ln a{display:inline-flex;align-items:center;min-height:44px;color:var(--hot);font-weight:600;text-underline-offset:.25em}
+
+.how{background:var(--red);color:#fff}
+.how ol{list-style:none;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:36px clamp(20px,3vw,44px)}
+.how li{border-top:5px solid #fff;padding-top:18px;font-size:19px;font-weight:500}
+.how h3{font-size:44px;margin-bottom:12px}
+
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(40px,6vw,96px)}
+.two h2{font-size:clamp(46px,5vw,76px)}
+.two ul{list-style:none}
+.two li{padding:16px 0;border-top:1px solid #3d242a;color:var(--soft)}
+.two b{display:block;color:var(--ink);font-weight:600;font-size:20px}
+
+footer{background:linear-gradient(160deg,#ff5a48,#c20f25);color:#12060a}
+footer h2{font-size:clamp(64px,11vw,170px);margin:0}
+footer p{margin-top:24px;font-size:21px;font-weight:500;max-width:32em}
+.mail{display:inline-block;margin-top:24px;font-size:clamp(19px,2.8vw,36px);font-weight:600;overflow-wrap:anywhere;text-underline-offset:.2em}
+
+@keyframes flap{0%,100%{transform:scaleY(1)}50%{transform:scaleY(.35)}}
+@keyframes fly{0%,100%{transform:translate(0,0)}50%{transform:translate(-26px,14px)}}
+@keyframes eye{0%,94%,100%{transform:scaleY(1)}97%{transform:scaleY(.1)}}
+
+@media(max-width:860px){
+  .hero{min-height:0}
+  .hero>svg{height:min(78vw,420px);bottom:auto}
+  nav{gap:0 18px;padding-block:8px}
+  .say{padding-top:min(52vw,300px);padding-bottom:48px}
+  .work,.two{grid-template-columns:minmax(0,1fr)}
+  .how ol{grid-template-columns:repeat(2,minmax(0,1fr))}
+  h1{font-size:clamp(92px,27vw,190px)}
+  .art h3{font-size:clamp(36px,10vw,76px)}
+}
+@media(max-width:480px){.how ol{grid-template-columns:minmax(0,1fr)}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<header class="hero">
+<svg viewBox="0 0 1280 600" preserveAspectRatio="xMaxYMid slice" aria-hidden="true"><defs><linearGradient id="sky" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#0b080a"/><stop offset=".55" stop-color="#1d060b"/><stop offset="1" stop-color="#3a0812"/></linearGradient>
+<radialGradient id="glow"><stop offset=".45" stop-color="#e0142c" stop-opacity=".5"/><stop offset="1" stop-color="#e0142c" stop-opacity="0"/></radialGradient>
+<linearGradient id="moon" x1=".2" y1="0" x2=".7" y2="1"><stop offset="0" stop-color="#ff5a48"/><stop offset="1" stop-color="#c20f25"/></linearGradient></defs><rect width="1280" height="600" fill="url(#sky)"/>
+<circle cx="940" cy="275" r="430" fill="url(#glow)"/>
+<circle cx="940" cy="275" r="232" fill="url(#moon)"/>
+<g fill="#8e0a1a" opacity=".38"><circle cx="1010" cy="170" r="38"/><circle cx="1075" cy="255" r="22"/><circle cx="835" cy="330" r="46"/><circle cx="905" cy="130" r="16"/><circle cx="985" cy="400" r="30"/><circle cx="800" cy="215" r="18"/></g>
+<g fill="#22060c" opacity=".9"><path d="M640,338C720,326 790,346 872,334C930,326 960,342 1010,338C960,352 900,350 850,352C780,356 700,348 640,338Z"/><path d="M960,212C1040,200 1100,218 1240,206C1180,224 1110,226 1050,224C1010,224 980,220 960,212Z"/></g>
+<path d="M0,470L90,430L170,462L280,398L372,452L470,410L560,456L668,404L760,448L850,416L960,462L1060,410L1150,448L1230,418L1280,440V600H0Z" fill="#26070d"/>
+<path d="M0,520L120,480L230,512L350,462L470,508L600,470L740,516L880,474L1010,510L1130,468L1280,506V600H0Z" fill="#150508"/>
+<path d="M1280,398C1200,404 1120,416 1040,412C960,408 900,424 812,412C890,434 960,424 1030,430C1080,434 1110,446 1150,470C1140,448 1130,438 1118,432C1180,430 1240,428 1280,430Z" fill="#0a0709"/>
+<path d="M930,418C912,436 896,442 872,444C900,450 926,442 946,424Z" fill="#0a0709"/>
+<g transform="translate(880 178) scale(1.2)"><path d="M6,70C20,58 33,51 45,47C53,32 73,27 88,37C101,46 106,58 117,70C141,85 167,111 187,149C193,162 201,180 208,198L189,190L190,207L171,189C160,179 150,172 138,167C118,169 95,160 81,142C70,126 66,106 62,91C58,81 50,75 43,73C31,74 18,73 6,70Z" fill="#0a0709"/><path d="M78,84C104,84 136,104 170,152C146,150 128,148 112,138C94,127 82,108 78,84Z" fill="#1d1418"/><path d="M112,164L108,197M127,167L128,196" stroke="#0a0709" stroke-width="5" fill="none"/><circle class="eye" cx="66" cy="50" r="4.6" fill="#ff3b3f"/></g>
+<g transform="translate(720 70)"><g class="fly" style="animation-delay:-2.4s"><g transform="scale(0.4)"><path class="flap" style="animation-delay:-1.2s" d="M0,2C-8,-10 -24,-26 -52,-32C-42,-24 -39,-18 -38,-11C-31,-8 -18,1 -8,9L-5,15L-8,29L0,24L8,29L5,15L8,9C18,1 31,-8 38,-11C39,-18 42,-24 52,-32C24,-26 8,-10 0,2Z" fill="#0a0709"/></g></g></g><g transform="translate(1120 96)"><g class="fly" style="animation-delay:-1.2s"><g transform="scale(0.72)"><path class="flap" style="animation-delay:-0.6s" d="M0,2C-8,-10 -24,-26 -52,-32C-42,-24 -39,-18 -38,-11C-31,-8 -18,1 -8,9L-5,15L-8,29L0,24L8,29L5,15L8,9C18,1 31,-8 38,-11C39,-18 42,-24 52,-32C24,-26 8,-10 0,2Z" fill="#0a0709"/></g></g></g><g transform="translate(1196 190)"><g class="fly" style="animation-delay:-4s"><g transform="scale(0.42)"><path class="flap" style="animation-delay:-2s" d="M0,2C-8,-10 -24,-26 -52,-32C-42,-24 -39,-18 -38,-11C-31,-8 -18,1 -8,9L-5,15L-8,29L0,24L8,29L5,15L8,9C18,1 31,-8 38,-11C39,-18 42,-24 52,-32C24,-26 8,-10 0,2Z" fill="#0a0709"/></g></g></g><g transform="translate(760 205)"><g class="fly" style="animation-delay:-3.2s"><g transform="scale(0.34)"><path class="flap" style="animation-delay:-1.6s" d="M0,2C-8,-10 -24,-26 -52,-32C-42,-24 -39,-18 -38,-11C-31,-8 -18,1 -8,9L-5,15L-8,29L0,24L8,29L5,15L8,9C18,1 31,-8 38,-11C39,-18 42,-24 52,-32C24,-26 8,-10 0,2Z" fill="#0a0709"/></g></g></g></svg>
+<nav aria-label="Main"><a href="#work">Work</a><a href="#how">How I build</a><a href="#tools">Tools</a><a href="#contact">Contact</a><a href="Islam_Omrani_CV.pdf">CV</a></nav>
+<div class="say">
+  <h1><span>Islam</span><span>Omrani</span></h1>
+  <div class="tag">Vibe coder</div>
+  <p>I turn ideas into apps people can open and use. I direct AI agents, test what they make, and keep going until it works.</p>
+  <div class="acts"><a class="btn" href="#work">See what I made</a><a class="btn alt" href="mailto:islamomraniusa123@gmail.com">Email me</a></div>
+</div>
+</header>
+<main>
+<section id="work"><h2>Ideas I shipped</h2><div class="work">
+<article id="tradeversity">
+  <div class="art" style="color:#10120a"><img src="assets/art-tradeversity.webp" width="1200" height="760" alt="" loading="lazy"><h3>Tradeversity</h3></div>
+  <p class="idea">A trading journal that does the boring part for you.</p><p>Drop in a broker file and it works out the format, shows duplicates and fills your journal. Students get statistics, checklists and a mentor. It runs in English, French and Arabic.</p><p class="st">Next.js, Supabase, TypeScript</p><p class="ln"><a href="https://lading-nine.vercel.app">Open the site</a><a href="https://student-alpha-neon.vercel.app">Student app</a></p>
+</article>
+<article id="lyne">
+  <div class="art" style="color:#150d2b"><img src="assets/art-lyne.webp" width="1200" height="760" alt="" loading="lazy"><h3>Lyne Collection</h3></div>
+  <p class="idea">A streetwear shop that can’t sell what it doesn’t have.</p><p>Customers order and pay on delivery. Stock drops the moment an order lands, double clicks don’t create double orders, and the owner manages orders from Telegram.</p><p class="st">Next.js, Supabase, Redis, Telegram</p><p class="ln"><a href="https://lyne-collection.vercel.app">Visit the shop</a></p>
+</article>
+<article id="hanout">
+  <div class="art" style="color:#fff"><img src="assets/art-hanout.webp" width="1200" height="760" alt="" loading="lazy"><h3>Hanout 3D</h3></div>
+  <p class="idea">A real 2.90 by 3.10 metre shop, rebuilt from code.</p><p>Counter, tiles, glass, sockets and even the electricity meters. No dragging shapes by hand: Python scripts build the whole room, then check it against the real measurements.</p><p class="st">Blender, Python, Three.js</p>
+</article>
+<article id="orchestrator">
+  <div class="art" style="color:#fff"><img src="assets/art-orchestrator.webp" width="1200" height="760" alt="" loading="lazy"><h3>Orchestrator</h3></div>
+  <p class="idea">A boss for AI coding agents.</p><p>It splits a job into tasks, gives each agent its own copy of the project, and blocks any change that fails the tests or the review. Nothing unchecked gets merged.</p><p class="st">Python, MCP, Git worktrees, SQLite</p>
+</article>
+<article id="theostore">
+  <div class="art" style="color:#1a1004"><img src="assets/art-theostore.webp" width="1200" height="760" alt="" loading="lazy"><h3>Theo Store</h3></div>
+  <p class="idea">A cash register that works without internet.</p><p>Sales, stock, purchases, customer credit, suppliers and daily cash, with separate admin and cashier accounts. Installs on Windows like any normal app.</p><p class="st">Electron, React, SQLite</p>
+</article>
+<article id="grosbot">
+  <div class="art" style="color:#fff"><img src="assets/art-grosbot.webp" width="1200" height="760" alt="" loading="lazy"><h3>GrosBot AI</h3></div>
+  <p class="idea">Send a photo, get a sales post.</p><p>The bot looks at the product photo and writes the Arabic post. The owner taps publish or reject. It never posts by itself and never posts the same photo twice.</p><p class="st">Python, Gemini, Telegram</p>
+</article>
+</div></section>
+<section class="how" id="how"><h2>How I build</h2><ol>
+  <li><h3>Idea</h3>I write down what the app must do, who it is for, and what must never go wrong.</li>
+  <li><h3>Design</h3>I get a mockup first and change it until it feels right. No code before that.</li>
+  <li><h3>Plan</h3>The work is split into small tasks, so each AI agent has one clear job.</li>
+  <li><h3>Build</h3>Agents write the code and check each other. I test it, deploy it and fix what breaks.</li>
+</ol></section>
+<section class="two" id="tools">
+  <div><h2>My tools</h2><ul>
+    <li><b>AI agents</b>Claude Code, OpenCode, Antigravity, Gemini</li>
+    <li><b>Web apps</b>Next.js, React, TypeScript, Tailwind CSS, Supabase</li>
+    <li><b>Desktop and bots</b>Electron, .NET, Python, Telegram</li>
+    <li><b>3D</b>Blender, Three.js</li>
+    <li><b>Going live</b>Vercel, Netlify, GitHub, GitLab</li>
+  </ul></div>
+  <div><h2>Also made</h2><ul>
+    <li><b>Cutie Corner</b>Accessories shop in Arabic, French and English</li>
+    <li><b>Theo Stream</b>Media player with Arabic and English subtitles</li>
+    <li><b>Society CLI</b>Nine AI specialists that work as one team</li>
+    <li><b>Personnel records</b>Offline Windows app in three languages</li>
+    <li><b>AliExpress deals bot</b>Checks a deal is real before posting it</li>
+  </ul></div>
+</section>
+</main>
+<footer id="contact"><h2>Got an idea?</h2>
+<p>I’m open to jobs and freelance projects. I speak English, French and Arabic.</p>
+<a class="mail" href="mailto:islamomraniusa123@gmail.com">islamomraniusa123@gmail.com</a>
+<p><a href="https://github.com/asakojiii">GitHub: asakojiii</a></p></footer>
+</body>
+</html>
