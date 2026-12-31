@@ -1,168 +1,1014 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Islam Omrani, vibe coder</title>
-<meta name="description" content="Islam Omrani is a vibe coder who turns ideas into working web apps, shops, desktop apps and bots by directing AI agents.">
-<meta property="og:title" content="Islam Omrani, vibe coder">
-<meta property="og:description" content="Ideas in, working apps out. Shops, web apps, desktop apps, bots and 3D.">
-<meta property="og:type" content="website">
-<meta name="theme-color" content="#0b080a">
-<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='6' fill='%230b080a'/><circle cx='16' cy='16' r='10' fill='%23e0142c'/></svg>">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@700;800&family=Barlow:wght@400;500;600&display=swap">
-<style>
-:root{color-scheme:dark;--bg:#0b080a;--ink:#f3f0f1;--soft:#b9b1b5;--red:#e0142c;--hot:#ff5a48;--side:max(5vw,20px,(100vw - 1280px)/2)}
-*{box-sizing:border-box;min-width:0}
-html{scroll-behavior:smooth}
-body{margin:0;background:var(--bg);color:var(--ink);font:400 18px/1.55 Barlow,"Segoe UI",system-ui,sans-serif;overflow-x:clip}
-h1,h2,h3,p,ul,ol{margin:0;padding:0}
-h1,h2,h3{font-family:"Barlow Condensed",Impact,"Arial Narrow",sans-serif;font-weight:800;text-transform:uppercase;line-height:.88;letter-spacing:-.005em}
-img{display:block;max-width:100%;height:auto}
-a{color:inherit}
-a:focus-visible{outline:3px solid #fff;outline-offset:3px}
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Islam Omrani, software for small shops</title>
+  <meta name="description" content="I build online stores, point-of-sale apps and Telegram bots for small businesses in Algeria.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      /* colors */
+      --bg: #ffffff;
+      --bg-alt: #f4f5f6;
+      --text: #15171a;
+      --text-secondary: #555b63;
+      --line: #dfe2e6;
+      --accent: #b3152a;
+      --btn-primary-bg: #15171a;
+      --btn-primary-text: #ffffff;
+      --btn-secondary-bg: #ffffff;
+      --btn-secondary-text: #15171a;
+      /* type */
+      --font: 'Schibsted Grotesk', system-ui, sans-serif;
+      --text-14: 14px;
+      --text-16: 16px;
+      --text-18: 18px;
+      --text-20: 20px;
+      --text-22: 22px;
+      --text-26: 26px;
+      --text-32: 32px;
+      --text-34: 34px;
+      --text-38: 38px;
+      --text-48: 48px;
+      --text-60: 60px;
+      --text-sm: var(--text-14);
+      --text-body: var(--text-18);
+      --text-tagline: var(--text-22);
+      --text-h3: var(--text-34);
+      --text-h2: var(--text-48);
+      --text-h1: var(--text-60);
+      /* space */
+      --s-1: 8px;
+      --s-2: 16px;
+      --s-3: 24px;
+      --s-4: 32px;
+      --s-5: 48px;
+      --s-6: 64px;
+      --s-7: 96px;
+      --s-8: 128px;
+      /* radius */
+      --radius: 8px;
+      --container: 1160px;
+      --tap: 44px;
+    }
 
-.hero{position:relative;min-height:min(100svh,860px);display:flex;flex-direction:column;overflow:hidden;background:#12060a}
-.hero>svg{position:absolute;inset:0;width:100%;height:100%}
-.hero>*:not(svg){position:relative}
-nav{display:flex;flex-wrap:wrap;gap:0 28px;padding:16px var(--side)}
-nav a{display:inline-flex;align-items:center;min-height:44px;font-weight:600;text-decoration:none}
-nav a:hover{text-decoration:underline;text-underline-offset:.3em}
-.say{margin-block:auto;padding:24px var(--side) 64px}
-h1{font-size:clamp(92px,14.5vw,216px);line-height:.82}
-h1 span{display:block}
-.tag{display:inline-block;margin-top:26px;padding:8px 18px 10px;background:var(--red);color:#fff;border-radius:6px;font:800 clamp(34px,4vw,54px)/1 "Barlow Condensed",Impact,sans-serif;text-transform:uppercase}
-.say p{max-width:29em;margin-top:22px;font-size:clamp(18px,1.6vw,21px)}
-.acts{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}
-.btn{display:inline-flex;align-items:center;min-height:52px;padding:0 24px;border-radius:6px;font-weight:600;text-decoration:none;background:#fff;color:#12060a}
-.btn.alt{background:#0b080a;color:#fff;box-shadow:inset 0 0 0 1px #7b3a44}
-.btn:hover{background:var(--hot);color:#12060a}
+    *, *::before, *::after { box-sizing: border-box; }
+    html { scroll-behavior: auto; }
+    body {
+      margin: 0;
+      font-family: var(--font);
+      font-size: var(--text-body);
+      line-height: 1.6;
+      color: var(--text);
+      background: var(--bg);
+      -webkit-font-smoothing: antialiased;
+      text-rendering: optimizeLegibility;
+    }
+    img { display: block; max-width: 100%; height: auto; }
+    a { color: var(--accent); text-decoration: underline; text-underline-offset: 3px; }
+    a:hover { text-decoration-thickness: 2px; }
+    p, h1, h2, h3, ul, ol, dl, dd, figure { margin: 0; }
+    ul, ol { padding: 0; list-style: none; }
 
-section,footer{padding:clamp(64px,8vw,120px) var(--side)}
-h2{font-size:clamp(54px,7.6vw,112px);margin-bottom:clamp(32px,4vw,60px)}
-.work{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(48px,6vw,84px) clamp(20px,3vw,44px)}
-.art{position:relative;border-radius:14px;overflow:hidden}
-.art img{width:100%;transition:transform .5s ease}
-article:hover .art img{transform:scale(1.03)}
-.art h3{position:absolute;left:4.4%;bottom:5%;font-size:clamp(38px,5vw,66px)}
-.idea{margin-top:20px;font-size:clamp(21px,1.9vw,25px);line-height:1.25;font-weight:600}
-article>p:not(.idea){margin-top:10px;color:var(--soft);max-width:36em}
-article>.st{font-size:16px;font-weight:500;color:var(--ink)!important}
-.ln{display:flex;flex-wrap:wrap;gap:0 24px}
-.ln a{display:inline-flex;align-items:center;min-height:44px;color:var(--hot);font-weight:600;text-underline-offset:.25em}
+    /* Focus */
+    :focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: 2px;
+    }
 
-.how{background:var(--red);color:#fff}
-.how ol{list-style:none;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:36px clamp(20px,3vw,44px)}
-.how li{border-top:5px solid #fff;padding-top:18px;font-size:19px;font-weight:500}
-.how h3{font-size:44px;margin-bottom:12px}
+    /* Utilities */
+    .container {
+      max-width: var(--container);
+      margin: 0 auto;
+      padding-left: var(--s-3);
+      padding-right: var(--s-3);
+    }
+    .section {
+      padding-top: var(--s-8);
+      padding-bottom: var(--s-8);
+    }
+    .section-alt {
+      background: var(--bg-alt);
+    }
+    .section-heading {
+      font-size: var(--text-h2);
+      line-height: 1.15;
+      font-weight: 700;
+      letter-spacing: -0.01em;
+      margin-bottom: var(--s-5);
+      max-width: 800px;
+    }
+    .meta {
+      font-size: var(--text-sm);
+      line-height: 1.5;
+      color: var(--text-secondary);
+    }
 
-.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(40px,6vw,96px)}
-.two h2{font-size:clamp(46px,5vw,76px)}
-.two ul{list-style:none}
-.two li{padding:16px 0;border-top:1px solid #3d242a;color:var(--soft)}
-.two b{display:block;color:var(--ink);font-weight:600;font-size:20px}
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: var(--tap);
+      padding: 12px 24px;
+      border-radius: var(--radius);
+      font-family: var(--font);
+      font-size: var(--text-body);
+      line-height: 1.2;
+      font-weight: 500;
+      text-decoration: none;
+      cursor: pointer;
+      border: 1px solid transparent;
+      white-space: nowrap;
+    }
+    .btn-primary {
+      background: var(--btn-primary-bg);
+      color: var(--btn-primary-text);
+      border-color: var(--btn-primary-bg);
+    }
+    .btn-primary:hover { background: var(--text-secondary); border-color: var(--text-secondary); }
+    .btn-secondary {
+      background: var(--btn-secondary-bg);
+      color: var(--btn-secondary-text);
+      border-color: var(--btn-secondary-text);
+    }
+    .btn-secondary:hover { background: var(--bg-alt); }
 
-footer{background:linear-gradient(160deg,#ff5a48,#c20f25);color:#12060a}
-footer h2{font-size:clamp(64px,11vw,170px);margin:0}
-footer p{margin-top:24px;font-size:21px;font-weight:500;max-width:32em}
-.mail{display:inline-block;margin-top:24px;font-size:clamp(19px,2.8vw,36px);font-weight:600;overflow-wrap:anywhere;text-underline-offset:.2em}
+    /* Screenshots */
+    .shot {
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      box-shadow: 0 2px 8px rgba(21, 23, 26, 0.06);
+      background: var(--bg);
+      overflow: hidden;
+    }
+    .shot img {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+    .shot.crop-top img,
+    .shot.crop-bottom img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: top center;
+    }
+    .shot.crop-bottom img {
+      object-position: bottom;
+    }
+    figcaption {
+      font-size: var(--text-sm);
+      line-height: 1.5;
+      color: var(--text-secondary);
+      margin-top: var(--s-1);
+    }
 
-@keyframes flap{0%,100%{transform:scaleY(1)}50%{transform:scaleY(.35)}}
-@keyframes fly{0%,100%{transform:translate(0,0)}50%{transform:translate(-26px,14px)}}
-@keyframes eye{0%,94%,100%{transform:scaleY(1)}97%{transform:scaleY(.1)}}
+    /* Header */
+    .site-header {
+      padding-top: var(--s-3);
+      padding-bottom: var(--s-3);
+      border-bottom: 1px solid var(--line);
+      background: var(--bg);
+    }
+    .header-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--s-3);
+      min-height: var(--tap);
+    }
+    .site-name {
+      display: inline-flex;
+      align-items: center;
+      min-width: var(--tap);
+      min-height: var(--tap);
+      font-size: var(--text-body);
+      font-weight: 700;
+      color: var(--text);
+      text-decoration: none;
+      letter-spacing: -0.01em;
+      flex-shrink: 0;
+    }
+    .site-name:hover { color: var(--text); }
+    .nav-list {
+      display: flex;
+      align-items: center;
+      gap: var(--s-4);
+    }
+    .nav-list a {
+      color: var(--text);
+      text-decoration: none;
+      font-size: var(--text-body);
+      padding: 10px 0;
+      min-width: var(--tap);
+      min-height: var(--tap);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .nav-list a:hover {
+      color: var(--accent);
+      text-decoration: underline;
+      text-underline-offset: 4px;
+    }
 
-@media(max-width:860px){
-  .hero{min-height:0}
-  .hero>svg{height:min(78vw,420px);bottom:auto}
-  nav{gap:0 18px;padding-block:8px}
-  .say{padding-top:min(52vw,300px);padding-bottom:48px}
-  .work,.two{grid-template-columns:minmax(0,1fr)}
-  .how ol{grid-template-columns:repeat(2,minmax(0,1fr))}
-  h1{font-size:clamp(92px,27vw,190px)}
-  .art h3{font-size:clamp(36px,10vw,76px)}
-}
-@media(max-width:480px){.how ol{grid-template-columns:minmax(0,1fr)}}
-@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
-</style>
+    /* Hero */
+    .hero {
+      padding-top: var(--s-6);
+      padding-bottom: 0;
+    }
+    .hero-inner {
+      max-width: 860px;
+    }
+    .hero h1 {
+      font-size: var(--text-h1);
+      line-height: 1.05;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      margin-bottom: var(--s-3);
+      max-width: 980px;
+    }
+    .hero-lead {
+      font-size: var(--text-body);
+      line-height: 1.6;
+      color: var(--text-secondary);
+      max-width: 62ch;
+      margin-bottom: var(--s-4);
+    }
+    .hero-actions {
+      display: flex;
+      gap: var(--s-2);
+      align-items: center;
+      flex-wrap: wrap;
+      margin-bottom: var(--s-3);
+    }
+    .hero-note {
+      font-size: var(--text-sm);
+      line-height: 1.5;
+      color: var(--text-secondary);
+      margin-bottom: var(--s-5);
+    }
+    .hero-figure {
+      margin-top: 0;
+    }
+
+    /* Work */
+    .work-intro {
+      margin-bottom: 0;
+    }
+    .work-list {
+      display: flex;
+      flex-direction: column;
+      gap: var(--s-8);
+    }
+    .project {
+      display: block;
+    }
+    .project-header {
+      max-width: 760px;
+      margin-bottom: var(--s-4);
+    }
+    .project-title {
+      font-size: var(--text-h3);
+      line-height: 1.15;
+      font-weight: 700;
+      letter-spacing: -0.01em;
+      margin-bottom: var(--s-2);
+    }
+    .project-tagline {
+      font-size: var(--text-tagline);
+      line-height: 1.4;
+      font-weight: 500;
+      color: var(--text);
+      margin-bottom: var(--s-2);
+      max-width: 62ch;
+    }
+    .project-body {
+      font-size: var(--text-body);
+      line-height: 1.6;
+      color: var(--text-secondary);
+      max-width: 62ch;
+      margin-bottom: var(--s-2);
+    }
+    .project-detail {
+      font-size: var(--text-body);
+      line-height: 1.6;
+      color: var(--text-secondary);
+      max-width: 62ch;
+      margin-bottom: var(--s-2);
+    }
+    .project-tech {
+      font-size: var(--text-sm);
+      line-height: 1.5;
+      color: var(--text-secondary);
+      margin-top: var(--s-3);
+    }
+    .project-link {
+      display: inline-flex;
+      align-items: center;
+      min-height: var(--tap);
+      margin-top: var(--s-2);
+      font-size: var(--text-body);
+    }
+
+    /* Project layouts */
+    .project-media {
+      margin-top: var(--s-4);
+    }
+
+    /* Theo: large stock + receipt crop, bottoms aligned */
+    .theo-media {
+      display: grid;
+      grid-template-columns: minmax(0, 2fr) minmax(0, 1fr);
+      gap: var(--s-3);
+      align-items: end;
+    }
+    .theo-media .shot-main { grid-column: 1; }
+    .theo-media .shot-secondary { grid-column: 2; }
+    .theo-media > figcaption { grid-column: 1 / -1; }
+    .hero-figure .shot,
+    .theo-media .shot-main .shot {
+      aspect-ratio: 1394 / 853;
+      overflow: hidden;
+    }
+    .hero-figure .shot img,
+    .theo-media .shot-main .shot img {
+      width: 100.58%;
+      max-width: none;
+      margin-left: -0.58%;
+    }
+    .theo-media .shot-secondary .shot {
+      aspect-ratio: 496 / 515;
+      position: relative;
+      overflow: hidden;
+    }
+    .theo-media .shot-secondary .shot img {
+      position: absolute;
+      width: 282.7%;
+      max-width: none;
+      height: auto;
+      left: -92.7%;
+      top: -32.8%;
+    }
+
+    /* Lyne: equal-height desktop + phone crops */
+    .lyne-media {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 0.336fr);
+      gap: 24px;
+      align-items: stretch;
+    }
+    .lyne-desktop { min-width: 0; }
+    .lyne-desktop .shot.crop-top {
+      aspect-ratio: 1280 / 700;
+    }
+    .lyne-phone {
+      min-width: 0;
+      min-height: 0;
+      justify-self: stretch;
+      width: 100%;
+    }
+    .lyne-phone .shot.crop-top {
+      height: 100%;
+      min-height: 0;
+      position: relative;
+    }
+    .lyne-phone .shot.crop-top img {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: top center;
+    }
+
+    /* Cutie: text above, phone left and desktop right */
+    .cutie-layout {
+      display: block;
+    }
+    .cutie-text {
+      padding-top: 0;
+      max-width: 760px;
+    }
+    .cutie-media {
+      display: grid;
+      grid-template-columns: minmax(0, 0.334fr) minmax(0, 1fr);
+      gap: 24px;
+      align-items: stretch;
+      margin-top: 0;
+    }
+    .cutie-desktop {
+      grid-column: 2;
+      grid-row: 1;
+      min-width: 0;
+    }
+    .cutie-desktop .shot img {
+      width: 100%;
+      height: auto;
+    }
+    .cutie-phone {
+      position: relative;
+      grid-column: 1;
+      grid-row: 1;
+      align-self: stretch;
+      min-width: 0;
+      min-height: 0;
+    }
+    .cutie-phone .shot {
+      height: 100%;
+      position: relative;
+      aspect-ratio: auto;
+    }
+    .cutie-phone .shot img {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: top center;
+    }
+
+    /* Tradeversity: two-column intro, wide dashboard below */
+    .trade-intro {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: var(--s-6);
+      align-items: start;
+      margin-bottom: var(--s-4);
+    }
+    .trade-media {
+      max-width: 100%;
+    }
+    .trade-media .shot.crop-bottom {
+      aspect-ratio: 1280 / 570;
+    }
+
+    /* Also built */
+    .also-built {
+      margin-top: var(--s-7);
+      padding-top: var(--s-5);
+    }
+    .also-built h3 {
+      font-size: var(--text-26);
+      font-weight: 700;
+      margin-bottom: var(--s-3);
+      color: var(--text);
+    }
+    .also-list {
+      display: flex;
+      flex-direction: column;
+    }
+    .also-item {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) 240px;
+      gap: var(--s-4);
+      align-items: start;
+      padding: var(--s-3) 0;
+      border-top: 1px solid var(--line);
+    }
+    .also-item:last-child {
+      border-bottom: 1px solid var(--line);
+    }
+    .also-item.no-image {
+      grid-template-columns: minmax(0, 1fr);
+    }
+    .also-name {
+      font-weight: 500;
+      color: var(--text);
+    }
+    .also-desc {
+      color: var(--text-secondary);
+      max-width: 62ch;
+    }
+    .also-tech {
+      font-size: var(--text-sm);
+      color: var(--text-secondary);
+      margin-top: var(--s-1);
+    }
+    .also-thumb {
+      width: 240px;
+      max-width: 100%;
+    }
+    .also-thumb .shot {
+      aspect-ratio: 2.1 / 1;
+    }
+    .also-thumb .shot img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: top center;
+    }
+
+    /* Services */
+    .services-list {
+      border-top: 1px solid var(--line);
+    }
+    .service-row {
+      display: grid;
+      grid-template-columns: minmax(0, 280px) minmax(0, 1fr);
+      gap: var(--s-4);
+      padding: var(--s-3) 0;
+      border-bottom: 1px solid var(--line);
+      align-items: start;
+    }
+    .service-row dt {
+      font-size: var(--text-body);
+      font-weight: 500;
+      color: var(--text);
+      line-height: 1.4;
+    }
+    .service-row dd {
+      font-size: var(--text-body);
+      line-height: 1.6;
+      color: var(--text-secondary);
+      max-width: 62ch;
+    }
+
+    /* How I work */
+    .how-layout {
+      display: grid;
+      grid-template-columns: minmax(0, 640px) minmax(0, 400px);
+      gap: var(--s-6);
+      align-items: start;
+    }
+    .steps {
+      counter-reset: none;
+      padding-left: 0;
+    }
+    .steps li {
+      display: grid;
+      grid-template-columns: 48px minmax(0, 1fr);
+      gap: var(--s-2);
+      padding: var(--s-3) 0;
+      border-bottom: 1px solid var(--line);
+      align-items: start;
+    }
+    .steps li:first-child {
+      border-top: 1px solid var(--line);
+    }
+    .step-num {
+      font-size: var(--text-body);
+      font-weight: 500;
+      color: var(--text-secondary);
+      line-height: 1.6;
+    }
+    .step-text {
+      font-size: var(--text-body);
+      line-height: 1.6;
+      color: var(--text);
+      max-width: 62ch;
+    }
+    .how-note {
+      font-size: var(--text-body);
+      line-height: 1.6;
+      color: var(--text);
+      max-width: 62ch;
+    }
+
+    /* Contact */
+    .contact-section {
+      padding-top: var(--s-8);
+      padding-bottom: var(--s-8);
+    }
+    .contact-heading {
+      font-size: var(--text-h2);
+      line-height: 1.15;
+      font-weight: 700;
+      letter-spacing: -0.01em;
+      margin-bottom: var(--s-4);
+      max-width: 700px;
+    }
+    .contact-actions {
+      display: flex;
+      align-items: center;
+      gap: var(--s-3);
+      flex-wrap: wrap;
+    }
+    .contact-link {
+      font-size: var(--text-body);
+      min-width: var(--tap);
+      min-height: var(--tap);
+      display: inline-flex;
+      align-items: center;
+    }
+
+    /* Footer */
+    .site-footer {
+      padding-top: var(--s-4);
+      padding-bottom: var(--s-5);
+      border-top: 1px solid var(--line);
+    }
+    .footer-inner {
+      font-size: var(--text-sm);
+      color: var(--text-secondary);
+      line-height: 1.5;
+    }
+
+    /* Responsive */
+    @media (max-width: 1150px) {
+      .how-layout {
+        grid-template-columns: 1fr;
+        gap: var(--s-5);
+      }
+    }
+
+    @media (max-width: 980px) {
+      .theo-media {
+        grid-template-columns: 1fr;
+      }
+      .theo-media .shot-main,
+      .theo-media .shot-secondary {
+        grid-column: 1;
+      }
+      .theo-media .shot-secondary {
+        width: 100%;
+        max-width: 420px;
+        justify-self: center;
+      }
+    }
+
+    @media (max-width: 720px) {
+      :root {
+        --text-h1: var(--text-38);
+        --text-h2: var(--text-32);
+        --text-h3: var(--text-26);
+        --text-tagline: var(--text-20);
+      }
+      .container {
+        padding-left: 20px;
+        padding-right: 20px;
+      }
+      .section {
+        padding-top: 72px;
+        padding-bottom: 72px;
+      }
+      .hero {
+        padding-top: var(--s-5);
+      }
+      .section-heading {
+        margin-bottom: var(--s-5);
+      }
+      .nav-optional { display: none; }
+      .nav-list { gap: var(--s-3); }
+      .nav-list a { font-size: var(--text-16); }
+      .hero-actions {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+      .hero-actions .btn {
+        width: 100%;
+      }
+      .hero-figure .shot {
+        aspect-ratio: 4 / 3;
+        position: relative;
+        overflow: hidden;
+      }
+      .hero-figure .shot img {
+        position: absolute;
+        width: 200%;
+        max-width: none;
+        height: auto;
+        margin-left: 0;
+        left: -34%;
+        top: -7.6%;
+      }
+      .theo-media .shot-main .shot {
+        aspect-ratio: 4 / 3;
+        position: relative;
+        overflow: hidden;
+      }
+      .theo-media .shot-main .shot img {
+        position: absolute;
+        width: 190%;
+        max-width: none;
+        height: auto;
+        margin-left: 0;
+        left: -32%;
+        top: -7.4%;
+      }
+      .theo-media .shot-secondary {
+        max-width: 280px;
+        justify-self: center;
+        width: 100%;
+      }
+      .lyne-media,
+      .cutie-media {
+        grid-template-columns: minmax(0, 1fr);
+        gap: var(--s-3);
+      }
+      .lyne-desktop,
+      .cutie-desktop {
+        grid-column: 1;
+        grid-row: auto;
+      }
+      .cutie-desktop {
+        order: -1;
+      }
+      .lyne-phone,
+      .cutie-phone {
+        grid-column: 1;
+        grid-row: auto;
+        width: 100%;
+        max-width: 280px;
+        justify-self: center;
+      }
+      .lyne-phone .shot.crop-top {
+        height: auto;
+        aspect-ratio: 390 / 635;
+      }
+      .cutie-phone .shot.crop-top {
+        height: auto;
+        aspect-ratio: 390 / 530;
+      }
+      .cutie-phone .shot img {
+        position: static;
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        object-position: top center;
+      }
+      .trade-intro {
+        grid-template-columns: 1fr;
+        gap: 0;
+      }
+      .trade-media .shot.crop-bottom {
+        aspect-ratio: 4 / 3;
+        position: relative;
+        overflow: hidden;
+      }
+      .trade-media .shot.crop-bottom img {
+        position: absolute;
+        width: 200%;
+        max-width: none;
+        height: auto;
+        left: -20.3%;
+        top: -149%;
+        object-position: initial;
+      }
+      .service-row {
+        grid-template-columns: 1fr;
+        gap: var(--s-1);
+      }
+      .also-item {
+        grid-template-columns: 1fr;
+        gap: var(--s-2);
+      }
+      .contact-section {
+        padding-top: 72px;
+        padding-bottom: 72px;
+      }
+      .work-list { gap: 72px; }
+    }
+
+    @media (max-width: 420px) {
+      .header-inner {
+        gap: var(--s-2);
+      }
+      .nav-list { gap: var(--s-2); }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      * { scroll-behavior: auto; }
+    }
+  </style>
 </head>
 <body>
-<header class="hero">
-<svg viewBox="0 0 1280 600" preserveAspectRatio="xMaxYMid slice" aria-hidden="true"><defs><linearGradient id="sky" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#0b080a"/><stop offset=".55" stop-color="#1d060b"/><stop offset="1" stop-color="#3a0812"/></linearGradient>
-<radialGradient id="glow"><stop offset=".45" stop-color="#e0142c" stop-opacity=".5"/><stop offset="1" stop-color="#e0142c" stop-opacity="0"/></radialGradient>
-<linearGradient id="moon" x1=".2" y1="0" x2=".7" y2="1"><stop offset="0" stop-color="#ff5a48"/><stop offset="1" stop-color="#c20f25"/></linearGradient></defs><rect width="1280" height="600" fill="url(#sky)"/>
-<circle cx="940" cy="275" r="430" fill="url(#glow)"/>
-<circle cx="940" cy="275" r="232" fill="url(#moon)"/>
-<g fill="#8e0a1a" opacity=".38"><circle cx="1010" cy="170" r="38"/><circle cx="1075" cy="255" r="22"/><circle cx="835" cy="330" r="46"/><circle cx="905" cy="130" r="16"/><circle cx="985" cy="400" r="30"/><circle cx="800" cy="215" r="18"/></g>
-<g fill="#22060c" opacity=".9"><path d="M640,338C720,326 790,346 872,334C930,326 960,342 1010,338C960,352 900,350 850,352C780,356 700,348 640,338Z"/><path d="M960,212C1040,200 1100,218 1240,206C1180,224 1110,226 1050,224C1010,224 980,220 960,212Z"/></g>
-<path d="M0,470L90,430L170,462L280,398L372,452L470,410L560,456L668,404L760,448L850,416L960,462L1060,410L1150,448L1230,418L1280,440V600H0Z" fill="#26070d"/>
-<path d="M0,520L120,480L230,512L350,462L470,508L600,470L740,516L880,474L1010,510L1130,468L1280,506V600H0Z" fill="#150508"/>
-<path d="M1280,398C1200,404 1120,416 1040,412C960,408 900,424 812,412C890,434 960,424 1030,430C1080,434 1110,446 1150,470C1140,448 1130,438 1118,432C1180,430 1240,428 1280,430Z" fill="#0a0709"/>
-<path d="M930,418C912,436 896,442 872,444C900,450 926,442 946,424Z" fill="#0a0709"/>
-<g transform="translate(880 178) scale(1.2)"><path d="M6,70C20,58 33,51 45,47C53,32 73,27 88,37C101,46 106,58 117,70C141,85 167,111 187,149C193,162 201,180 208,198L189,190L190,207L171,189C160,179 150,172 138,167C118,169 95,160 81,142C70,126 66,106 62,91C58,81 50,75 43,73C31,74 18,73 6,70Z" fill="#0a0709"/><path d="M78,84C104,84 136,104 170,152C146,150 128,148 112,138C94,127 82,108 78,84Z" fill="#1d1418"/><path d="M112,164L108,197M127,167L128,196" stroke="#0a0709" stroke-width="5" fill="none"/><circle class="eye" cx="66" cy="50" r="4.6" fill="#ff3b3f"/></g>
-<g transform="translate(720 70)"><g class="fly" style="animation-delay:-2.4s"><g transform="scale(0.4)"><path class="flap" style="animation-delay:-1.2s" d="M0,2C-8,-10 -24,-26 -52,-32C-42,-24 -39,-18 -38,-11C-31,-8 -18,1 -8,9L-5,15L-8,29L0,24L8,29L5,15L8,9C18,1 31,-8 38,-11C39,-18 42,-24 52,-32C24,-26 8,-10 0,2Z" fill="#0a0709"/></g></g></g><g transform="translate(1120 96)"><g class="fly" style="animation-delay:-1.2s"><g transform="scale(0.72)"><path class="flap" style="animation-delay:-0.6s" d="M0,2C-8,-10 -24,-26 -52,-32C-42,-24 -39,-18 -38,-11C-31,-8 -18,1 -8,9L-5,15L-8,29L0,24L8,29L5,15L8,9C18,1 31,-8 38,-11C39,-18 42,-24 52,-32C24,-26 8,-10 0,2Z" fill="#0a0709"/></g></g></g><g transform="translate(1196 190)"><g class="fly" style="animation-delay:-4s"><g transform="scale(0.42)"><path class="flap" style="animation-delay:-2s" d="M0,2C-8,-10 -24,-26 -52,-32C-42,-24 -39,-18 -38,-11C-31,-8 -18,1 -8,9L-5,15L-8,29L0,24L8,29L5,15L8,9C18,1 31,-8 38,-11C39,-18 42,-24 52,-32C24,-26 8,-10 0,2Z" fill="#0a0709"/></g></g></g><g transform="translate(760 205)"><g class="fly" style="animation-delay:-3.2s"><g transform="scale(0.34)"><path class="flap" style="animation-delay:-1.6s" d="M0,2C-8,-10 -24,-26 -52,-32C-42,-24 -39,-18 -38,-11C-31,-8 -18,1 -8,9L-5,15L-8,29L0,24L8,29L5,15L8,9C18,1 31,-8 38,-11C39,-18 42,-24 52,-32C24,-26 8,-10 0,2Z" fill="#0a0709"/></g></g></g></svg>
-<nav aria-label="Main"><a href="#work">Work</a><a href="#how">How I build</a><a href="#tools">Tools</a><a href="#contact">Contact</a><a href="Islam_Omrani_CV.pdf">CV</a></nav>
-<div class="say">
-  <h1><span>Islam</span><span>Omrani</span></h1>
-  <div class="tag">Vibe coder</div>
-  <p>I turn ideas into apps people can open and use. I direct AI agents, test what they make, and keep going until it works.</p>
-  <div class="acts"><a class="btn" href="#work">See what I made</a><a class="btn alt" href="mailto:islamomraniusa123@gmail.com">Email me</a></div>
-</div>
-</header>
-<main>
-<section id="work"><h2>Ideas I shipped</h2><div class="work">
-<article id="tradeversity">
-  <div class="art" style="color:#10120a"><img src="assets/art-tradeversity.webp" width="1200" height="760" alt="" loading="lazy"><h3>Tradeversity</h3></div>
-  <p class="idea">A trading journal that does the boring part for you.</p><p>Drop in a broker file and it works out the format, shows duplicates and fills your journal. Students get statistics, checklists and a mentor. It runs in English, French and Arabic.</p><p class="st">Next.js, Supabase, TypeScript</p><p class="ln"><a href="https://lading-nine.vercel.app">Open the site</a><a href="https://student-alpha-neon.vercel.app">Student app</a></p>
-</article>
-<article id="lyne">
-  <div class="art" style="color:#150d2b"><img src="assets/art-lyne.webp" width="1200" height="760" alt="" loading="lazy"><h3>Lyne Collection</h3></div>
-  <p class="idea">A streetwear shop that can’t sell what it doesn’t have.</p><p>Customers order and pay on delivery. Stock drops the moment an order lands, double clicks don’t create double orders, and the owner manages orders from Telegram.</p><p class="st">Next.js, Supabase, Redis, Telegram</p><p class="ln"><a href="https://lyne-collection.vercel.app">Visit the shop</a></p>
-</article>
-<article id="hanout">
-  <div class="art" style="color:#fff"><img src="assets/art-hanout.webp" width="1200" height="760" alt="" loading="lazy"><h3>Hanout 3D</h3></div>
-  <p class="idea">A real 2.90 by 3.10 metre shop, rebuilt from code.</p><p>Counter, tiles, glass, sockets and even the electricity meters. No dragging shapes by hand: Python scripts build the whole room, then check it against the real measurements.</p><p class="st">Blender, Python, Three.js</p>
-</article>
-<article id="orchestrator">
-  <div class="art" style="color:#fff"><img src="assets/art-orchestrator.webp" width="1200" height="760" alt="" loading="lazy"><h3>Orchestrator</h3></div>
-  <p class="idea">A boss for AI coding agents.</p><p>It splits a job into tasks, gives each agent its own copy of the project, and blocks any change that fails the tests or the review. Nothing unchecked gets merged.</p><p class="st">Python, MCP, Git worktrees, SQLite</p>
-</article>
-<article id="theostore">
-  <div class="art" style="color:#1a1004"><img src="assets/art-theostore.webp" width="1200" height="760" alt="" loading="lazy"><h3>Theo Store</h3></div>
-  <p class="idea">A cash register that works without internet.</p><p>Sales, stock, purchases, customer credit, suppliers and daily cash, with separate admin and cashier accounts. Installs on Windows like any normal app.</p><p class="st">Electron, React, SQLite</p>
-</article>
-<article id="grosbot">
-  <div class="art" style="color:#fff"><img src="assets/art-grosbot.webp" width="1200" height="760" alt="" loading="lazy"><h3>GrosBot AI</h3></div>
-  <p class="idea">Send a photo, get a sales post.</p><p>The bot looks at the product photo and writes the Arabic post. The owner taps publish or reject. It never posts by itself and never posts the same photo twice.</p><p class="st">Python, Gemini, Telegram</p>
-</article>
-</div></section>
-<section class="how" id="how"><h2>How I build</h2><ol>
-  <li><h3>Idea</h3>I write down what the app must do, who it is for, and what must never go wrong.</li>
-  <li><h3>Design</h3>I get a mockup first and change it until it feels right. No code before that.</li>
-  <li><h3>Plan</h3>The work is split into small tasks, so each AI agent has one clear job.</li>
-  <li><h3>Build</h3>Agents write the code and check each other. I test it, deploy it and fix what breaks.</li>
-</ol></section>
-<section class="two" id="tools">
-  <div><h2>My tools</h2><ul>
-    <li><b>AI agents</b>Claude Code, OpenCode, Antigravity, Gemini</li>
-    <li><b>Web apps</b>Next.js, React, TypeScript, Tailwind CSS, Supabase</li>
-    <li><b>Desktop and bots</b>Electron, .NET, Python, Telegram</li>
-    <li><b>3D</b>Blender, Three.js</li>
-    <li><b>Going live</b>Vercel, Netlify, GitHub, GitLab</li>
-  </ul></div>
-  <div><h2>Also made</h2><ul>
-    <li><b>Cutie Corner</b>Accessories shop in Arabic, French and English</li>
-    <li><b>Theo Stream</b>Media player with Arabic and English subtitles</li>
-    <li><b>Society CLI</b>Nine AI specialists that work as one team</li>
-    <li><b>Personnel records</b>Offline Windows app in three languages</li>
-    <li><b>AliExpress deals bot</b>Checks a deal is real before posting it</li>
-  </ul></div>
-</section>
-</main>
-<footer id="contact"><h2>Got an idea?</h2>
-<p>I’m open to jobs and freelance projects. I speak English, French and Arabic.</p>
-<a class="mail" href="mailto:islamomraniusa123@gmail.com">islamomraniusa123@gmail.com</a>
-<p><a href="https://github.com/asakojiii">GitHub: asakojiii</a></p></footer>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="site-name" href="#top">Islam Omrani</a>
+      <nav aria-label="Primary">
+        <ul class="nav-list">
+          <li><a href="#work">Work</a></li>
+          <li class="nav-optional"><a href="#services">Services</a></li>
+          <li class="nav-optional"><a href="#how">How I work</a></li>
+          <li><a href="#contact">Contact</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="hero" aria-label="Introduction">
+      <div class="container">
+        <div class="hero-inner">
+          <h1>Software for shops that have outgrown the notebook.</h1>
+          <p class="hero-lead">I build online stores, point-of-sale apps and Telegram bots for small businesses. You see it working before you pay for the next step.</p>
+          <div class="hero-actions">
+            <a class="btn btn-primary" href="#work">See the work</a>
+            <a class="btn btn-secondary" href="Islam_Omrani_CV.pdf">Read my CV</a>
+          </div>
+          <p class="hero-note">Based in Algeria. English, French and Arabic.</p>
+        </div>
+        <figure class="hero-figure">
+          <div class="shot">
+            <img src="img/theo-store-2-vente.png" alt="Theo Store sales screen showing a product list, a cart and a payment total" width="1402" height="853" fetchpriority="high" decoding="sync">
+          </div>
+        </figure>
+      </div>
+    </section>
+
+    <section class="section" id="work" aria-labelledby="work-heading">
+      <div class="container">
+        <div class="work-intro">
+          <h2 class="section-heading" id="work-heading">Selected work</h2>
+        </div>
+
+        <div class="work-list">
+          <!-- Theo Store -->
+          <article class="project" aria-labelledby="theo-store-title">
+            <div class="project-header">
+              <h3 class="project-title" id="theo-store-title">Theo Store</h3>
+              <p class="project-tagline">A till and stock app for Windows that works without internet.</p>
+              <p class="project-body">Many small shops run on a notebook and a calculator, and the internet is not always there. Theo Store handles sales, stock, suppliers, customer credit and the daily cash drawer, with separate admin and cashier accounts. The data stays on the shop's own computer.</p>
+              <p class="project-detail">A sale and its stock change are saved together, so the numbers never drift apart.</p>
+              <p class="project-tech">Electron, React, TypeScript, SQLite</p>
+            </div>
+            <figure class="project-media theo-media">
+              <div class="shot-main">
+                <div class="shot">
+                  <img src="img/theo-store-1-stock.png" alt="Theo Store stock screen listing products with quantities and prices" width="1402" height="853">
+                </div>
+              </div>
+              <div class="shot-secondary">
+                <div class="shot">
+                  <img src="img/theo-store-3-ticket.png" alt="Theo Store receipt preview for a completed sale" width="1402" height="853">
+                </div>
+              </div>
+              <figcaption>Demo data.</figcaption>
+            </figure>
+          </article>
+
+          <!-- Lyne Collection -->
+          <article class="project" aria-labelledby="lyne-title">
+            <div class="project-header">
+              <h3 class="project-title" id="lyne-title">Lyne Collection</h3>
+              <p class="project-tagline">An online clothing store with cash on delivery.</p>
+              <p class="project-body">Selling from Instagram messages means lost orders and the same piece sold twice. Lyne has its own store in French and Arabic, with sizes, colours, delivery across Algeria and an admin area.</p>
+              <p class="project-detail">Stock is checked when the order is placed, and order alerts go to Telegram.</p>
+              <p class="project-tech">Next.js, TypeScript, Supabase, Redis</p>
+              <a class="project-link" href="https://lyne-collection.vercel.app" target="_blank" rel="noopener noreferrer">Visit lyne-collection.vercel.app</a>
+            </div>
+            <div class="project-media lyne-media">
+              <figure class="lyne-desktop">
+                <div class="shot crop-top">
+                  <img src="img/lyne-1-accueil.png" alt="Lyne Collection home page showing clothing products and navigation in French and Arabic" width="1280" height="1956">
+                </div>
+              </figure>
+              <figure class="lyne-phone">
+                <div class="shot crop-top">
+                  <img src="img/lyne-phone.png" alt="Lyne Collection home page on a phone" width="390" height="2196">
+                </div>
+              </figure>
+            </div>
+          </article>
+
+          <!-- Cutie Corner -->
+          <article class="project" aria-labelledby="cutie-title">
+            <div class="cutie-layout">
+              <div class="cutie-text">
+                <div class="project-header">
+                  <h3 class="project-title" id="cutie-title">Cutie Corner</h3>
+                  <p class="project-tagline">An accessories shop with a personality of its own.</p>
+                  <p class="project-body">Arabic, French and English, cash on delivery, an admin area, and a bag that stays in the visitor's browser.</p>
+                  <p class="project-detail">The price check, the order and the stock change succeed or fail together.</p>
+                  <p class="project-tech">Next.js, React, TypeScript, Supabase</p>
+                  <a class="project-link" href="https://cutie-corner.shop" target="_blank" rel="noopener noreferrer">Visit cutie-corner.shop</a>
+                </div>
+              </div>
+              <div class="project-media cutie-media">
+                <figure class="cutie-desktop">
+                  <div class="shot">
+                    <img src="img/cutie-corner-1-accueil.png" alt="Cutie Corner home page showing accessories with a soft visual style" width="1280" height="581">
+                  </div>
+                </figure>
+                <figure class="cutie-phone">
+                  <div class="shot crop-top">
+                    <img src="img/cutie-corner-phone.png" alt="Cutie Corner mobile view showing the shop on a phone screen" width="390" height="900">
+                  </div>
+                </figure>
+              </div>
+            </div>
+          </article>
+
+          <!-- Tradeversity -->
+          <article class="project" aria-labelledby="tradeversity-title">
+            <div class="trade-intro">
+              <div>
+                <h3 class="project-title" id="tradeversity-title">Tradeversity</h3>
+                <p class="project-tagline">A trading journal with statistics, checklists and a risk calculator.</p>
+              </div>
+              <div>
+                <p class="project-body">Available in English, French and Arabic. It reads broker files and flags duplicate trades.</p>
+                <p class="project-tech">Next.js, TypeScript, Supabase</p>
+                <a class="project-link" href="https://lading-nine.vercel.app" target="_blank" rel="noopener noreferrer">Visit Tradeversity</a>
+              </div>
+            </div>
+            <div class="project-media trade-media">
+              <figure>
+                <div class="shot crop-bottom">
+                  <img src="img/tradeversity-1-accueil.png" alt="Tradeversity dashboard with example results, an equity curve and recent trades" width="1280" height="1250">
+                </div>
+                <figcaption>Example figures.</figcaption>
+              </figure>
+            </div>
+          </article>
+        </div>
+
+        <div class="also-built" aria-labelledby="also-built-heading">
+          <h3 id="also-built-heading">Also built</h3>
+          <div class="also-list">
+            <div class="also-item no-image">
+              <div>
+                <p class="also-desc"><span class="also-name">GrosBot AI:</span> a Telegram posting assistant. The owner approves every post before it goes out.</p>
+                <p class="also-tech">Python, Gemini, Telegram</p>
+              </div>
+            </div>
+            <div class="also-item">
+              <div>
+                <p class="also-desc"><span class="also-name">Hanout 3D:</span> a real 2.90 by 3.10 metre shop, rebuilt in 3D to its true measurements.</p>
+                <p class="also-tech">Blender, Python, Three.js</p>
+              </div>
+              <figure class="also-thumb">
+                <div class="shot">
+                  <img src="img/hanout.webp" alt="3D render of a small shop interior" width="1200" height="900">
+                </div>
+              </figure>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+    <section class="section section-alt" id="services" aria-labelledby="services-heading">
+      <div class="container">
+        <h2 class="section-heading" id="services-heading">What I can do for you</h2>
+        <dl class="services-list">
+          <div class="service-row">
+            <dt>Online store</dt>
+            <dd>Your products, cash on delivery, orders in one place.</dd>
+          </div>
+          <div class="service-row">
+            <dt>Shop software</dt>
+            <dd>Sales, stock and customer credit on your own computer.</dd>
+          </div>
+          <div class="service-row">
+            <dt>Telegram bot</dt>
+            <dd>Alerts, orders or posts, with you in control.</dd>
+          </div>
+          <div class="service-row">
+            <dt>Rescue of a site started with an AI tool</dt>
+            <dd>I find what is broken, fix it and explain it.</dd>
+          </div>
+        </dl>
+      </div>
+    </section>
+
+    <section class="section" id="how" aria-labelledby="how-heading">
+      <div class="container">
+        <h2 class="section-heading" id="how-heading">How I work</h2>
+        <div class="how-layout">
+          <ol class="steps">
+            <li>
+              <span class="step-num">1</span>
+              <span class="step-text">Tell me how you work today.</span>
+            </li>
+            <li>
+              <span class="step-num">2</span>
+              <span class="step-text">Get a short plan with what is included and the price.</span>
+            </li>
+            <li>
+              <span class="step-num">3</span>
+              <span class="step-text">Try working versions as they are built.</span>
+            </li>
+            <li>
+              <span class="step-num">4</span>
+              <span class="step-text">Receive the code and clear instructions.</span>
+            </li>
+          </ol>
+          <p class="how-note">I build with AI coding tools. I plan the work, review what they write and test it before you receive it, so there is one person responsible for the result: me.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="contact-section section-alt" id="contact" aria-labelledby="contact-heading">
+      <div class="container">
+        <h2 class="contact-heading" id="contact-heading">Tell me what slows you down.</h2>
+        <div class="contact-actions">
+          <a class="btn btn-primary" href="mailto:islamomraniusa123@gmail.com">Email me</a>
+          <a class="contact-link" href="Islam_Omrani_CV.pdf">CV (PDF)</a>
+          <a class="contact-link" href="https://github.com/asakojiii" target="_blank" rel="noopener noreferrer">GitHub</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p>Islam Omrani, islamomraniusa123@gmail.com</p>
+    </div>
+  </footer>
 </body>
 </html>
