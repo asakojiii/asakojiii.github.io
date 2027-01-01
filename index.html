@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Islam Omrani, software for small shops</title>
-  <meta name="description" content="I build online stores, point-of-sale apps and Telegram bots for small businesses in Algeria.">
+  <meta name="description" content="Islam Omrani builds online stores, shop software and Telegram bots. See his own projects and his CV.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;700&display=swap" rel="stylesheet">
@@ -258,7 +258,10 @@
 
     /* Work */
     .work-intro {
-      margin-bottom: 0;
+      margin-bottom: var(--s-6);
+    }
+    .work-intro .section-heading {
+      margin-bottom: var(--s-2);
     }
     .work-list {
       display: flex;
@@ -432,6 +435,37 @@
       object-position: top center;
     }
 
+    /* Commandes: desktop list + phone, equal height */
+    .commandes-media {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 0.2275fr);
+      gap: 24px;
+      align-items: stretch;
+    }
+    .commandes-desktop {
+      min-width: 0;
+    }
+    .commandes-phone {
+      min-width: 0;
+      min-height: 0;
+    }
+    .commandes-phone .shot {
+      height: 100%;
+      min-height: 0;
+      position: relative;
+    }
+    .commandes-phone .shot img {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: top center;
+    }
+    .commandes-caption {
+      grid-column: 1 / -1;
+    }
+
     /* Tradeversity: two-column intro, wide dashboard below */
     .trade-intro {
       display: grid;
@@ -447,7 +481,7 @@
       aspect-ratio: 1280 / 570;
     }
 
-    /* Also built */
+    /* More projects */
     .also-built {
       margin-top: var(--s-7);
       padding-top: var(--s-5);
@@ -458,49 +492,42 @@
       margin-bottom: var(--s-3);
       color: var(--text);
     }
-    .also-list {
-      display: flex;
-      flex-direction: column;
-    }
-    .also-item {
+    .hanout-row {
       display: grid;
-      grid-template-columns: minmax(0, 1fr) 240px;
-      gap: var(--s-4);
-      align-items: start;
-      padding: var(--s-3) 0;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+      gap: var(--s-5);
+      align-items: center;
+      padding: var(--s-4) 0;
       border-top: 1px solid var(--line);
     }
-    .also-item:last-child {
-      border-bottom: 1px solid var(--line);
+    .hanout-text {
+      min-width: 0;
     }
-    .also-item.no-image {
-      grid-template-columns: minmax(0, 1fr);
-    }
-    .also-name {
-      font-weight: 500;
+    .more-name {
+      font-size: var(--text-20);
+      font-weight: 700;
+      margin: 0 0 8px;
+      line-height: 1.3;
       color: var(--text);
     }
-    .also-desc {
+    .more-desc {
       color: var(--text-secondary);
       max-width: 62ch;
+    }
+    .more-list {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      column-gap: var(--s-6);
+      row-gap: 0;
+    }
+    .more-list li {
+      border-top: 1px solid var(--line);
+      padding: var(--s-3) 0;
     }
     .also-tech {
       font-size: var(--text-sm);
       color: var(--text-secondary);
       margin-top: var(--s-1);
-    }
-    .also-thumb {
-      width: 240px;
-      max-width: 100%;
-    }
-    .also-thumb .shot {
-      aspect-ratio: 2.1 / 1;
-    }
-    .also-thumb .shot img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      object-position: top center;
     }
 
     /* Services */
@@ -695,11 +722,13 @@
         justify-self: center;
         width: 100%;
       }
+      .commandes-media,
       .lyne-media,
       .cutie-media {
         grid-template-columns: minmax(0, 1fr);
         gap: var(--s-3);
       }
+      .commandes-desktop,
       .lyne-desktop,
       .cutie-desktop {
         grid-column: 1;
@@ -708,6 +737,7 @@
       .cutie-desktop {
         order: -1;
       }
+      .commandes-phone,
       .lyne-phone,
       .cutie-phone {
         grid-column: 1;
@@ -715,6 +745,17 @@
         width: 100%;
         max-width: 280px;
         justify-self: center;
+      }
+      .commandes-phone .shot {
+        height: auto;
+        aspect-ratio: 390 / 700;
+      }
+      .commandes-phone .shot img {
+        position: static;
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        object-position: top center;
       }
       .lyne-phone .shot.crop-top {
         height: auto;
@@ -753,9 +794,12 @@
         grid-template-columns: 1fr;
         gap: var(--s-1);
       }
-      .also-item {
+      .hanout-row {
         grid-template-columns: 1fr;
-        gap: var(--s-2);
+        gap: var(--s-3);
+      }
+      .more-list {
+        grid-template-columns: 1fr;
       }
       .contact-section {
         padding-top: 72px;
@@ -796,7 +840,7 @@
       <div class="container">
         <div class="hero-inner">
           <h1>Software for shops that have outgrown the notebook.</h1>
-          <p class="hero-lead">I build online stores, point-of-sale apps and Telegram bots for small businesses. You see it working before you pay for the next step.</p>
+          <p class="hero-lead">I build online stores, shop software and Telegram bots. Everything on this page is my own project: I had the idea, planned it, built it with AI coding tools and tested it.</p>
           <div class="hero-actions">
             <a class="btn btn-primary" href="#work">See the work</a>
             <a class="btn btn-secondary" href="Islam_Omrani_CV.pdf">Read my CV</a>
@@ -814,7 +858,8 @@
     <section class="section" id="work" aria-labelledby="work-heading">
       <div class="container">
         <div class="work-intro">
-          <h2 class="section-heading" id="work-heading">Selected work</h2>
+          <h2 class="section-heading" id="work-heading">My projects</h2>
+          <p class="project-body">These are personal projects, not client work. The pictures are real screens, filled with example data where needed.</p>
         </div>
 
         <div class="work-list">
@@ -830,16 +875,40 @@
             <figure class="project-media theo-media">
               <div class="shot-main">
                 <div class="shot">
-                  <img src="img/theo-store-1-stock.png" alt="Theo Store stock screen listing products with quantities and prices" width="1402" height="853">
+                  <img src="img/theo-store-1-stock.png" alt="Theo Store stock screen listing products with quantities and prices" width="1402" height="853" loading="lazy">
                 </div>
               </div>
               <div class="shot-secondary">
                 <div class="shot">
-                  <img src="img/theo-store-3-ticket.png" alt="Theo Store receipt preview for a completed sale" width="1402" height="853">
+                  <img src="img/theo-store-3-ticket.png" alt="Theo Store receipt preview for a completed sale" width="1402" height="853" loading="lazy">
                 </div>
               </div>
               <figcaption>Demo data.</figcaption>
             </figure>
+          </article>
+
+          <!-- Commandes -->
+          <article class="project" aria-labelledby="commandes-title">
+            <div class="project-header">
+              <h3 class="project-title" id="commandes-title">Commandes</h3>
+              <p class="project-tagline">An order book for shops that sell on Instagram.</p>
+              <p class="project-body">The customer fills in a short form instead of sending ten messages. The seller sees every order in one list and moves it from new to confirmed, shipped, delivered or returned.</p>
+              <p class="project-detail">A warning appears when a phone number has already returned a parcel. 139 automated tests cover the rules.</p>
+              <p class="project-tech">Node.js, SQLite, no other packages</p>
+            </div>
+            <div class="project-media commandes-media">
+              <figure class="commandes-desktop">
+                <div class="shot">
+                  <img src="img/commandes-1-carnet.webp" width="1600" height="800" alt="Commandes order list with new orders, a returned parcel warning and one order open on the side" loading="lazy">
+                </div>
+              </figure>
+              <figure class="commandes-phone">
+                <div class="shot">
+                  <img src="img/commandes-phone.webp" width="780" height="1688" alt="The same order list on a phone" loading="lazy">
+                </div>
+              </figure>
+              <p class="commandes-caption meta">Invented customers.</p>
+            </div>
           </article>
 
           <!-- Lyne Collection -->
@@ -847,7 +916,7 @@
             <div class="project-header">
               <h3 class="project-title" id="lyne-title">Lyne Collection</h3>
               <p class="project-tagline">An online clothing store with cash on delivery.</p>
-              <p class="project-body">Selling from Instagram messages means lost orders and the same piece sold twice. Lyne has its own store in French and Arabic, with sizes, colours, delivery across Algeria and an admin area.</p>
+              <p class="project-body">Selling from Instagram messages means lost orders and the same piece sold twice. This store has French and Arabic, sizes, colours, delivery across Algeria and an admin area. It grew out of an earlier store I made, Closet Chic.</p>
               <p class="project-detail">Stock is checked when the order is placed, and order alerts go to Telegram.</p>
               <p class="project-tech">Next.js, TypeScript, Supabase, Redis</p>
               <a class="project-link" href="https://lyne-collection.vercel.app" target="_blank" rel="noopener noreferrer">Visit lyne-collection.vercel.app</a>
@@ -855,12 +924,12 @@
             <div class="project-media lyne-media">
               <figure class="lyne-desktop">
                 <div class="shot crop-top">
-                  <img src="img/lyne-1-accueil.png" alt="Lyne Collection home page showing clothing products and navigation in French and Arabic" width="1280" height="1956">
+                  <img src="img/lyne-1-accueil.webp" alt="Lyne Collection home page showing clothing products and navigation in French and Arabic" width="1280" height="1956" loading="lazy">
                 </div>
               </figure>
               <figure class="lyne-phone">
                 <div class="shot crop-top">
-                  <img src="img/lyne-phone.png" alt="Lyne Collection home page on a phone" width="390" height="2196">
+                  <img src="img/lyne-phone.webp" alt="Lyne Collection home page on a phone" width="390" height="2196" loading="lazy">
                 </div>
               </figure>
             </div>
@@ -873,7 +942,7 @@
                 <div class="project-header">
                   <h3 class="project-title" id="cutie-title">Cutie Corner</h3>
                   <p class="project-tagline">An accessories shop with a personality of its own.</p>
-                  <p class="project-body">Arabic, French and English, cash on delivery, an admin area, and a bag that stays in the visitor's browser.</p>
+                  <p class="project-body">Arabic, French and English, cash on delivery, an admin area, and a bag that stays in the visitor's browser. The site is live and its catalogue is still empty.</p>
                   <p class="project-detail">The price check, the order and the stock change succeed or fail together.</p>
                   <p class="project-tech">Next.js, React, TypeScript, Supabase</p>
                   <a class="project-link" href="https://cutie-corner.shop" target="_blank" rel="noopener noreferrer">Visit cutie-corner.shop</a>
@@ -882,12 +951,12 @@
               <div class="project-media cutie-media">
                 <figure class="cutie-desktop">
                   <div class="shot">
-                    <img src="img/cutie-corner-1-accueil.png" alt="Cutie Corner home page showing accessories with a soft visual style" width="1280" height="581">
+                    <img src="img/cutie-corner-1-accueil.png" alt="Cutie Corner home page showing accessories with a soft visual style" width="1280" height="581" loading="lazy">
                   </div>
                 </figure>
                 <figure class="cutie-phone">
                   <div class="shot crop-top">
-                    <img src="img/cutie-corner-phone.png" alt="Cutie Corner mobile view showing the shop on a phone screen" width="390" height="900">
+                    <img src="img/cutie-corner-phone.png" alt="Cutie Corner mobile view showing the shop on a phone screen" width="390" height="900" loading="lazy">
                   </div>
                 </figure>
               </div>
@@ -903,14 +972,14 @@
               </div>
               <div>
                 <p class="project-body">Available in English, French and Arabic. It reads broker files and flags duplicate trades.</p>
+                <p class="project-detail">A website, a member app and an admin area. Not open to the public at the moment.</p>
                 <p class="project-tech">Next.js, TypeScript, Supabase</p>
-                <a class="project-link" href="https://lading-nine.vercel.app" target="_blank" rel="noopener noreferrer">Visit Tradeversity</a>
               </div>
             </div>
             <div class="project-media trade-media">
               <figure>
                 <div class="shot crop-bottom">
-                  <img src="img/tradeversity-1-accueil.png" alt="Tradeversity dashboard with example results, an equity curve and recent trades" width="1280" height="1250">
+                  <img src="img/tradeversity-1-accueil.png" alt="Tradeversity dashboard with example results, an equity curve and recent trades" width="1280" height="1250" loading="lazy">
                 </div>
                 <figcaption>Example figures.</figcaption>
               </figure>
@@ -919,26 +988,46 @@
         </div>
 
         <div class="also-built" aria-labelledby="also-built-heading">
-          <h3 id="also-built-heading">Also built</h3>
-          <div class="also-list">
-            <div class="also-item no-image">
-              <div>
-                <p class="also-desc"><span class="also-name">GrosBot AI:</span> a Telegram posting assistant. The owner approves every post before it goes out.</p>
-                <p class="also-tech">Python, Gemini, Telegram</p>
-              </div>
+          <h3 id="also-built-heading">More projects</h3>
+          <div class="hanout-row">
+            <div class="hanout-text">
+              <h4 class="more-name">Hanout 3D</h4>
+              <p class="more-desc">A real shop of 2.90 by 3.10 metres, rebuilt in 3D from its measurements. Python scripts build the room in Blender and then check every wall, counter and door against the real sizes.</p>
+              <p class="also-tech">Blender, Python, Three.js</p>
             </div>
-            <div class="also-item">
-              <div>
-                <p class="also-desc"><span class="also-name">Hanout 3D:</span> a real 2.90 by 3.10 metre shop, rebuilt in 3D to its true measurements.</p>
-                <p class="also-tech">Blender, Python, Three.js</p>
+            <figure>
+              <div class="shot">
+                <img src="img/hanout-iso.webp" width="1200" height="900" loading="lazy" alt="3D view from above of a small shop with white counters and a black and white floor">
               </div>
-              <figure class="also-thumb">
-                <div class="shot">
-                  <img src="img/hanout.webp" alt="3D render of a small shop interior" width="1200" height="900">
-                </div>
-              </figure>
-            </div>
+            </figure>
           </div>
+          <ul class="more-list">
+            <li>
+              <h4 class="more-name">GrosBot AI</h4>
+              <p class="more-desc">Send product photos, get a sales post in Arabic. Nothing is published before the owner approves it.</p>
+              <p class="also-tech">Python, Gemini, Telegram, SQLite</p>
+            </li>
+            <li>
+              <h4 class="more-name">Deals bot</h4>
+              <p class="more-desc">A prototype that finds electronics offers, rejects weak discounts and expired ones, and prepares posts in Arabic and English.</p>
+              <p class="also-tech">Python, Telegram, SQLite</p>
+            </li>
+            <li>
+              <h4 class="more-name">Orchestrator</h4>
+              <p class="more-desc">Runs AI coding agents. Each one gets a single task and its own copy of the project, and work that fails the tests is refused. 328 automated tests.</p>
+              <p class="also-tech">Python, MCP, SQLite, Git</p>
+            </li>
+            <li>
+              <h4 class="more-name">Trading Agent</h4>
+              <p class="more-desc">Teach it trading rules in plain words, then test them on past prices before trusting them.</p>
+              <p class="also-tech">Next.js, Python, FastAPI, Supabase</p>
+            </li>
+            <li>
+              <h4 class="more-name">Theo Stream</h4>
+              <p class="more-desc">A media centre for the web, with catalogues, subtitles and a list to continue watching, in English and Arabic. 365 automated tests.</p>
+              <p class="also-tech">React, TypeScript, Node.js</p>
+            </li>
+          </ul>
         </div>
       </div>
     </section>
